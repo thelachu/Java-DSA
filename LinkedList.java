@@ -1,52 +1,70 @@
 
-class LinkedList {
+class Main {
+    static Node head;
+
     public static void main(String[] args) {
 
-        Node node1 = new Node("A");
-        Node node2 = new Node("B");
-        Node node3 = new Node("C");
-
-        node1.next = node2;
-        node2.next = node3;
-
-        Node head = node1;
+        // Adding Nodes
+        addAtLast("E");
+        addAtFirst("D");
+        addAtFirst("C");
+        addAtFirst("B");
+        addAtFirst("A");
 
         System.out.println("Original List:");
-        print(head);
+        print();
 
-        System.out.println("\nLength: " + length(head));
+        // Length
+        System.out.println("Length: " + length());
 
-        System.out.println("Search C: " + search(head, "C"));
+        // Search
+        System.out.println("Search C: " + search("C"));
 
-        update(head, 1, "Lachu");
-        System.out.println("\nAfter Updating:");
-        print(head);
+        // Update
+        update(2, "Lachu");
+        System.out.println("After Updating:");
+        print();
 
-        addAtEnd(head, "Reddy");
-        System.out.println("\nAfter Adding at End:");
-        print(head);
+        // Insert
+        insert(1, "R");
+        System.out.println("After Inserting at Index 1:");
+        print();
 
-        head = addAtFirst(head, "Kummetha");
-        System.out.println("\nAfter Adding at First:");
-        print(head);
+        insert(10, "X");
+        print();
+
+        // Delete
+        deleteAtFirst();
+        System.out.println("After Deleting First:");
+        print();
+
+        deleteAtLast();
+        System.out.println("After Deleting Last:");
+        print();
+
+        deleteAtIndex(2);
+        System.out.println("After Deleting at Index 2:");
+        print();
     }
 
-    static void print(Node head) {
+    // Print Linked List
+    static void print() {
         Node temp = head;
 
         while (temp != null) {
-            System.out.print(temp.value);
+            System.out.print(temp.data);
 
             temp = temp.next;
 
-            if (temp != null) {
+            if (temp != null)
                 System.out.print(" -> ");
-            }
         }
+
         System.out.println();
     }
 
-    static int length(Node head) {
+    // Find Length
+    static int length() {
         Node temp = head;
         int count = 0;
 
@@ -58,14 +76,14 @@ class LinkedList {
         return count;
     }
 
-    static int search(Node head, String key) {
+    // Search Element
+    static int search(String key) {
         Node temp = head;
         int index = 0;
 
         while (temp != null) {
-            if (temp.value.equals(key)) {
+            if (temp.data.equals(key))
                 return index;
-            }
 
             temp = temp.next;
             index++;
@@ -74,46 +92,156 @@ class LinkedList {
         return -1;
     }
 
-    static void update(Node head, int index, String newValue) {
-        int count = 0;
-
-        while (head != null) {
-            if (count == index) {
-                head.value = newValue;
-                return;
-            }
-
-            head = head.next;
-            count++;
-        }
-    }
-
-    static void addAtEnd(Node head, String value) {
-        if (head == null) {
+    // Update Element
+    static void update(int index, String newValue) {
+        if (index < 0) {
+            System.out.println("NegativeBoundsException");
             return;
         }
 
-        while (head.next != null) {
-            head = head.next;
+        Node temp = head;
+
+        for (int i = 0; i < index; i++) {
+            if (temp == null) {
+                System.out.println("IndexOutOfBoundsException");
+                return;
+            }
+
+            temp = temp.next;
         }
 
-        head.next = new Node(value);
+        if (temp == null) {
+            System.out.println("IndexOutOfBoundsException");
+            return;
+        }
+
+        temp.data = newValue;
     }
 
-    static Node addAtFirst(Node head, String value) {
-        Node first = new Node(value);
+    // Add at First
+    static void addAtFirst(String data) {
+        Node newNode = new Node(data);
 
-        first.next = head;
+        newNode.next = head;
+        head = newNode;
+    }
 
-        return first;
+    // Add at Last
+    static void addAtLast(String data) {
+        Node newNode = new Node(data);
+
+        if (head == null) {
+            head = newNode;
+            return;
+        }
+
+        Node temp = head;
+
+        while (temp.next != null) {
+            temp = temp.next;
+        }
+
+        temp.next = newNode;
+    }
+
+    // Insert at Index
+    static void insert(int index, String data) {
+        if (index < 0) {
+            System.out.println("NegativeBoundsException");
+            return;
+        }
+
+        if (index == 0) {
+            addAtFirst(data);
+            return;
+        }
+
+        Node temp = head;
+
+        for (int i = 0; i < index - 1; i++) {
+            if (temp == null) {
+                System.out.println("IndexOutOfBoundsException");
+                return;
+            }
+
+            temp = temp.next;
+        }
+
+        if (temp == null) {
+            System.out.println("IndexOutOfBoundsException");
+            return;
+        }
+
+        Node newNode = new Node(data);
+
+        newNode.next = temp.next;
+        temp.next = newNode;
+    }
+
+    // Delete at First
+    static void deleteAtFirst() {
+        if (head == null)
+            return;
+
+        head = head.next;
+    }
+
+    // Delete at Last
+    static void deleteAtLast() {
+        if (head == null)
+            return;
+
+        if (head.next == null) {
+            head = null;
+            return;
+        }
+
+        Node temp = head;
+
+        while (temp.next.next != null) {
+            temp = temp.next;
+        }
+
+        temp.next = null;
+    }
+
+    // Delete at Index
+    static void deleteAtIndex(int index) {
+        if (index < 0) {
+            System.out.println("NegativeBoundsException");
+            return;
+        }
+
+        if (index == 0) {
+            deleteAtFirst();
+            return;
+        }
+
+        Node temp = head;
+
+        for (int i = 0; i < index - 1; i++) {
+            if (temp == null || temp.next == null) {
+                System.out.println("IndexOutOfBoundsException");
+                return;
+            }
+
+            temp = temp.next;
+        }
+
+        if (temp == null || temp.next == null) {
+            System.out.println("IndexOutOfBoundsException");
+            return;
+        }
+
+        temp.next = temp.next.next;
     }
 }
 
 class Node {
-    String value;
+    String data;
     Node next;
 
-    Node(String value) {
-        this.value = value;
+    Node(String data) {
+        this.data = data;
     }
 }
