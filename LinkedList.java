@@ -4,7 +4,7 @@ class Main {
 
     public static void main(String[] args) {
 
-        // Adding Nodes
+        // Creating Linked List
         addAtLast("E");
         addAtFirst("D");
         addAtFirst("C");
@@ -27,24 +27,46 @@ class Main {
 
         // Insert
         insert(1, "R");
-        System.out.println("After Inserting at Index 1:");
+        System.out.println("After Inserting:");
         print();
 
-        insert(10, "X");
+        // Add at End
+        addAtLast("Reddy");
+        System.out.println("After Adding at Last:");
         print();
 
-        // Delete
+        // Delete at First
         deleteAtFirst();
         System.out.println("After Deleting First:");
         print();
 
+        // Delete at Last
         deleteAtLast();
         System.out.println("After Deleting Last:");
         print();
 
+        // Delete at Index
         deleteAtIndex(2);
         System.out.println("After Deleting at Index 2:");
         print();
+
+        // Reverse Linked List
+        reverse();
+        System.out.println("After Reversing:");
+        print();
+
+        // Cycle Creation
+        Node tail = head;
+        while (tail.next != null) {
+            tail = tail.next;
+        }
+        tail.next = head;
+
+        // Cycle Detection
+        System.out.println("Is Cycle: " + isCycle());
+
+        // Cycle Length
+        System.out.println("Cycle Length: " + cycleLength());
     }
 
     // Print Linked List
@@ -234,6 +256,63 @@ class Main {
         }
 
         temp.next = temp.next.next;
+    }
+
+    // Reverse Linked List
+    static void reverse() {
+        Node prev = null;
+        Node curr = head;
+
+        while (curr != null) {
+            Node nextNode = curr.next;
+
+            curr.next = prev;
+            prev = curr;
+            curr = nextNode;
+        }
+
+        head = prev;
+    }
+
+    // Detect Cycle
+    static boolean isCycle() {
+        Node slow = head;
+        Node fast = head;
+
+        while (slow != null && fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast)
+                return true;
+        }
+
+        return false;
+    }
+
+    // Find Cycle Length
+    static int cycleLength() {
+        Node slow = head;
+        Node fast = head;
+
+        while (slow != null && fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast) {
+                int count = 1;
+                slow = slow.next;
+
+                while (slow != fast) {
+                    count++;
+                    slow = slow.next;
+                }
+
+                return count;
+            }
+        }
+
+        return 0;
     }
 }
 
